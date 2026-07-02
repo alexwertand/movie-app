@@ -1,1 +1,49 @@
 @import "tailwindcss";
+
+@theme {
+  /* Slate */
+
+  --color-app-slate-950: #0f1117; /* main background */
+  --color-app-slate-900: #181c24; /* sections */
+  --color-app-slate-800: #222834; /* cards */
+  --color-app-slate-700: #2d3442; /* hover */
+  --color-app-slate-600: #3b4354; /* borders */
+
+  --color-app-slate-500: #707887; /* muted text */
+  --color-app-slate-400: #a8b0bf; /* secondary text */
+  --color-app-slate-300: #d5dae3; /* light text */
+  --color-app-slate-100: #f3f4f6; /* main text */
+
+  /* Yellow (brand) */
+
+  --color-app-yellow-600: #d9a700;
+  --color-app-yellow-500: #f5c518;
+  --color-app-yellow-400: #ffd84d;
+
+  /* Blue (links) */
+
+  --color-app-blue-600: #3f8cff;
+  --color-app-blue-500: #5ea1ff;
+  --color-app-blue-400: #84baff;
+
+  /* Green */
+
+  --color-app-green-500: #22c55e;
+
+  /* Orange */
+
+  --color-app-orange-500: #f59e0b;
+
+  /* Red */
+
+  --color-app-red-500: #ef4444;
+}
+
+html, body {
+  color: var(--color-app-slate-100);
+  background-color: var(--color-app-slate-950);
+}
+
+a:hover {
+  @apply cursor-pointer;
+}

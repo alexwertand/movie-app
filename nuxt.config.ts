@@ -5,10 +5,43 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
+
+  runtimeConfig: {
+    tmdbApiReadAccessToken: process.env.TMDB_API_READ_ACCESS_TOKEN ?? ''
+  },
+
   css: ['./app/assets/css/main.css'],
+
   vite: {
     plugins: [
       tailwindcss(),
-    ]
+    ],
+    optimizeDeps: {
+      include: [
+        'swiper/vue',
+        '@vue/devtools-core',
+        '@vue/devtools-kit',
+      ]
+    }
+  },
+
+  modules: ['@nuxt/image', '@nuxt/icon', '@nuxtjs/i18n'],
+
+  i18n: {
+    strategy: 'prefix_except_default',
+    defaultLocale: 'en',
+
+    locales: [
+      {
+        code: 'en',
+        name: 'English',
+        file: 'en.json',
+      },
+      {
+        code: 'uk',
+        name: 'Ukrainian',
+        file: 'uk.json',
+      },
+    ],
   }
 })

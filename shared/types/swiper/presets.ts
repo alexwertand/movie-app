@@ -1,0 +1,1 @@
+export type SwiperPreset = 'default' | 'hero' | 'similar'
