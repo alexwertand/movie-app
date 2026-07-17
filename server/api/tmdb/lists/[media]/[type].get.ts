@@ -5,8 +5,6 @@ import type {
 } from '#shared/types/tmdb/lists/list-types'
 
 export default defineEventHandler(async (event) => {
-  const config = useRuntimeConfig()
-
   const media = getRouterParam(event, 'media') as MediaType
   const type = getRouterParam(event, 'type') as string
 
@@ -43,8 +41,5 @@ export default defineEventHandler(async (event) => {
     })
   }
 
-  return tmdbFetch(
-    endpoint,
-    config.tmdbApiReadAccessToken
-  )
+  return tmdbFetch(endpoint)
 })

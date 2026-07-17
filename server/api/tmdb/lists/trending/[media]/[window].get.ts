@@ -5,8 +5,6 @@ import type { MediaType, TimeWindow } from '#shared/types/tmdb/lists/trending/li
 import type { PaginatedListResponse } from '#shared/types/tmdb/lists/PaginatedListResponse'
 
 export default defineEventHandler(async (event) => {
-  const config = useRuntimeConfig()
-
   const media = getRouterParam(event, 'media') as MediaType
   const window = getRouterParam(event, 'window') as TimeWindow
 
@@ -30,7 +28,6 @@ export default defineEventHandler(async (event) => {
   }
 
   return tmdbFetch<PaginatedListResponse<MovieItem | TvItem>>(
-    `/trending/${media}/${window}`,
-    config.tmdbApiReadAccessToken
+    `/trending/${media}/${window}`
   )
 })

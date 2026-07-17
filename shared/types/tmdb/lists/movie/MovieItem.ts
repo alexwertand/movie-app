@@ -1,7 +1,6 @@
 import type { BaseItem } from '#shared/types/tmdb/lists/BaseItem'
 
 export interface MovieItem extends BaseItem {
-  media_type: 'movie'
   title: string
   original_title: string
   release_date: string

@@ -23,7 +23,6 @@
 </template>
 
 <script setup lang="ts">
-  import type { TrendingItem } from '#shared/types/tmdb/lists/trending/TrendingItem'
   import type { MovieItem } from '#shared/types/tmdb/lists/movie/MovieItem'
   import type { TvItem } from '#shared/types/tmdb/lists/tv/TvItem'
   import { getTmdbImage } from '#shared/utils/getTmdbImage'

@@ -40,10 +40,23 @@
 }
 
 html, body {
+  font-size: 16px;
+  font-weight: 400;
   color: var(--color-app-slate-100);
   background-color: var(--color-app-slate-950);
 }
 
-a:hover {
+html {
+  scrollbar-gutter: stable;
+}
+
+body.modal-open {
+  overflow: hidden;
+  touch-action: none;
+  overscroll-behavior: none;
+}
+
+a,
+button {
   @apply cursor-pointer;
 }

@@ -1,11 +1,12 @@
 export const tmdbFetch = async <T>(
-  url: string,
-  token: string
+  url: string
 ): Promise<T> => {
+  const config = useRuntimeConfig()
+
   return await $fetch<T>(`https://api.themoviedb.org/3${url}`, {
     headers: {
       accept: 'application/json',
-      Authorization: `Bearer ${token}`,
+      Authorization: `Bearer ${config.tmdbApiReadAccessToken}`,
     },
   })
 }

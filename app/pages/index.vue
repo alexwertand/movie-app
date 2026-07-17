@@ -37,7 +37,7 @@
     layout: 'default'
   })
 
-  const { data: trending } = await useTrendingList('tv', 'day')
+  const { data: trending } = await useTrendingList('all', 'day')
   const { data: nowPlayingMovies } = await useMediaList('movie', 'now_playing')
   const { data: airingTodayTvs } = await useMediaList('tv', 'airing_today')
 
@@ -45,5 +45,5 @@
   const nowPlayingMoviesList = computed(() => nowPlayingMovies.value?.results ?? [])
   const airingTodayTvList = computed(() => airingTodayTvs.value?.results ?? [])
 
-  console.log(nowPlayingMoviesList, 'nowPlayingMoviesList')
+  //console.log(nowPlayingMoviesList, 'nowPlayingMoviesList')
 </script>

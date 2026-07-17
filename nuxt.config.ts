@@ -25,7 +25,7 @@ export default defineNuxtConfig({
     }
   },
 
-  modules: ['@nuxt/image', '@nuxt/icon', '@nuxtjs/i18n'],
+  modules: ['@nuxt/image', '@nuxt/icon', '@nuxtjs/i18n', '@pinia/nuxt'],
 
   i18n: {
     strategy: 'prefix_except_default',

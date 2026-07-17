@@ -1,4 +1,7 @@
+import type { RouteSegment} from '#shared/types/tmdb/routing/routes'
+
 export interface BaseItem {
+  media_type: Extract<RouteSegment, 'movie' | 'tv'>
   id: number
   adult: boolean
   original_language: string
