@@ -3,26 +3,26 @@ import type { Genre } from '#shared/types/tmdb/genre/Genre'
 
 export interface MovieDetails {
   adult: boolean
-  backdrop_path: string | null
+  backdropPath: string | null
   budget: number
   homepage: string
   id: number
-  imdb_id: string
-  origin_country: string[]
-  original_language: string
-  original_title: string
+  imdbId: string
+  originCountry: string[]
+  originalLanguage: string
+  originalTitle: string
   overview: string
   popularity: number
-  poster_path: string | null
-  release_date: string
+  posterPath: string | null
+  releaseDate: string
   revenue: number
   runtime: number
   status: string
   tagline: string
   title: string
   video: boolean
-  vote_average: number
-  vote_count: number
-  belongs_to_collection: CollectionSummary | null
+  voteAverage: number
+  voteCount: number
+  belongsToCollection: CollectionSummary | null
   genres: Genre[]
 }

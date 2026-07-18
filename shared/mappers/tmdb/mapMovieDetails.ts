@@ -1,6 +1,9 @@
-import type { MovieDetails } from '#shared/types/tmdb/movie/MovieDetails'
+import type { TmdbMovieDetails } from '#shared/types/tmdb/movie/TmdbMovieDetails'
+import type { MovieDetails } from '#shared/types/app/movie/MovieDetails'
 
-export const mapMovieDetails = (movie: MovieDetails) => {
+export function mapMovieDetails(
+  movie: TmdbMovieDetails,
+): MovieDetails {
   return {
     adult: movie.adult,
     backdropPath: movie.backdrop_path,
@@ -24,6 +27,6 @@ export const mapMovieDetails = (movie: MovieDetails) => {
     voteAverage: movie.vote_average,
     voteCount: movie.vote_count,
     belongsToCollection: movie.belongs_to_collection,
-    genres: movie.genres
+    genres: movie.genres,
   }
 }

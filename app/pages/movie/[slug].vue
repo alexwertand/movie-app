@@ -1,7 +1,7 @@
 <template>
   <LayoutAppMain>
     <div
-      :class="heroTheme.textColor" 
+      :class="heroTheme.textColor"
       class="pt-7.5 pb-7.5 relative overflow-hidden">
       <div
         class="absolute inset-0 bg-cover bg-center bg-no-repeat z-0"
@@ -12,8 +12,8 @@
       </div>
 
       <div
-        class="absolute inset-0 z-1"
-        :style="heroTheme.backgroundStyle">
+        :style="heroTheme.backgroundStyle"
+        class="absolute inset-0 z-1">
       </div>
 
       <LayoutAppContainer class="grid grid-cols-[300px_1fr] relative z-5">
@@ -25,7 +25,7 @@
         </div>
 
         <section class="pl-10">
-          <h1 class="text-[36px] text-app-slate-100">{{ movieDetails.title }}</h1>
+          <h1 class="text-[36px]">{{ movieDetails.title }}</h1>
 
           <div class="flex items-center mb-4">
             <span>
@@ -72,7 +72,6 @@
   import { getTmdbImage } from '#shared/utils/getTmdbImage'
   import { getPrimaryMovieVideo } from '#shared/utils/movie/getPrimaryMovieVideo'
   import { formatGenres } from '#shared/utils/movie/formatGenres'
-  import { mapMovieDetails } from '#shared/mappers/tmdb/mapMovieDetails'
   import { MODAL } from '#shared/types/app/modal/modalIds'
 
   definePageMeta({
@@ -81,11 +80,10 @@
 
   const route = useRoute()
   const { locale } = useI18n()
-  const slug = route.params.slug as string
 
-  const movieId = computed(() => {
-    return Number(slug.split('-')[0])
-  })
+  const movieId = computed(() =>
+    Number((route.params.slug as string).split('-')[0])
+  )
 
   const { data } = await useMovieDetails(movieId.value)
 
@@ -96,12 +94,10 @@
     })
   }
 
-  const movieDetails = mapMovieDetails(data.value)
+  const movieDetails = data.value.movie
+  const heroTheme = data.value.heroTheme
 
-  const heroTheme = await useHeroTheme(
-    getTmdbImage(movieDetails.posterPath, 'original'),
-    'vibrant'
-  )
+  //console.log(heroTheme, 'heroTheme')
 
   const genreTitles = formatGenres(movieDetails.genres, locale.value)
 
@@ -115,7 +111,7 @@
 
   const openTrailerModal = () => {
     if (!primaryVideo.value) return
-    
+
     modalStore.open(MODAL.VIDEO_PLAYER, {
       youtubeKey: primaryVideo.value.key,
     })
