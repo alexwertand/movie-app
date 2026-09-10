@@ -1,8 +1,6 @@
 <template>
   <LayoutAppMain>
-    <div
-      :class="heroTheme.textColor"
-      class="pt-7.5 pb-7.5 relative overflow-hidden">
+    <div class="mb-7.5 pt-7.5 pb-7.5 relative overflow-hidden">
       <div
         class="absolute inset-0 bg-cover bg-center bg-no-repeat z-0"
         :style="{
@@ -24,7 +22,9 @@
           />
         </div>
 
-        <section class="pl-10">
+        <section
+          :class="heroTheme.textColor"
+          class="pl-10">
           <h1 class="text-[36px]">{{ movieDetails.title }}</h1>
 
           <div class="flex items-center mb-4">
@@ -65,6 +65,14 @@
         </section>
       </LayoutAppContainer>
     </div>
+
+    <section>
+      <LayoutAppContainer>
+        <h2 class="mb-4 text-[24px] text-app-slate-100">Top Billed Cast</h2>
+
+        <MovieCastList :items="cast" />
+      </LayoutAppContainer>
+    </section>
   </LayoutAppMain>
 </template>
 
@@ -104,6 +112,17 @@
   const modalStore = useModalStore()
 
   const { data: videos } = await useFetch(`/api/tmdb/movie/${movieId.value}/videos`)
+  const { data: credits } = await useMovieCredits(movieId.value)
+
+  //console.log(credits.value, 'credits')
+
+  const cast = computed(() =>
+    credits.value ? credits.value.cast : []
+  )
+
+  const crew = computed(() =>
+    credits.value ? credits.value.crew : null
+  )
 
   const primaryVideo = computed(() =>
     videos.value ? getPrimaryMovieVideo(videos.value) : null

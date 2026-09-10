@@ -10,8 +10,8 @@
 
 <script setup lang="ts">
   import { SwiperSlide } from 'swiper/vue'
-  import 'swiper/css'
-  import 'swiper/css/effect-fade';
+  /* import 'swiper/css'
+  import 'swiper/css/effect-fade'; */
 
   const onSwiper = (Swiper: any) => {
     //console.log(Swiper);

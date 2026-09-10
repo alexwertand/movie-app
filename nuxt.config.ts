@@ -10,7 +10,11 @@ export default defineNuxtConfig({
     tmdbApiReadAccessToken: process.env.TMDB_API_READ_ACCESS_TOKEN ?? ''
   },
 
-  css: ['./app/assets/css/main.css'],
+  css: [
+    'swiper/css',
+    'swiper/css/scrollbar',
+    './app/assets/css/main.css'
+  ],
 
   vite: {
     plugins: [

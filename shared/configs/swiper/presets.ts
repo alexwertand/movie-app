@@ -1,5 +1,9 @@
+import { Scrollbar } from 'swiper/modules'
+
 export const swiperPresets = {
   default: {
+    modules: [Scrollbar],
+    scrollbar: { draggable: true },
     slidesPerView: 'auto',
     spaceBetween: 16,
   },
@@ -11,4 +15,4 @@ export const swiperPresets = {
     slidesPerView: 2,
     spaceBetween: 16,
   },
-} as const
+}

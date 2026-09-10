@@ -1,107 +1,77 @@
+import type { HeroColor } from '#shared/types/app/hero/HeroColor'
 import type { HeroPalette } from '#shared/types/app/hero/HeroPalette'
-import type { Rgb } from '#shared/types/app/Rgb'
+import type { HeroPaletteColor } from '#shared/types/app/hero/HeroPaletteColor'
 
-const FALLBACK: Rgb = [32, 36, 48]
+const FALLBACK: HeroColor = {
+  rgb: [32, 36, 48],
+}
 
 export function pickHeroColor(
-  palette: HeroPalette
-): Rgb {
-  const candidates = Object.values(palette)
-    .filter(Boolean)
+  palette: HeroPalette,
+): HeroColor {
+  const candidates: HeroPaletteColor[] = [
+    palette.vibrant,
+    palette.darkVibrant,
+    palette.muted,
+    palette.darkMuted,
+  ].filter(
+    (color): color is HeroPaletteColor => color !== undefined,
+  )
 
-
-  if (!candidates.length) {
+  if (candidates.length === 0) {
     return FALLBACK
   }
 
-
-  let bestColor = FALLBACK
+  let best = candidates[0]!
   let bestScore = Number.NEGATIVE_INFINITY
 
-
-  for (const swatch of candidates) {
-    const score = scoreColor(
-      swatch.rgb,
-      swatch.population
-    )
-
+  for (const color of candidates) {
+    const score = scoreColor(color)
 
     if (score > bestScore) {
       bestScore = score
-      bestColor = swatch.rgb
+      best = color
     }
   }
 
-
-  return bestColor
+  return {
+    rgb: best.rgb,
+  }
 }
 
-
 function scoreColor(
-  [r, g, b]: Rgb,
-  population: number
-) {
+  color: HeroPaletteColor,
+): number {
+  const [r, g, b] = color.rgb
+
   const max = Math.max(r, g, b)
   const min = Math.min(r, g, b)
 
-  const chroma = max - min
-
-  const brightness =
-    (r + g + b) / 3
-
+  const brightness = (r + g + b) / 3
+  const saturation = max - min
 
   let score = 0
 
+  // Домінуючі кольори важливіші
+  score += color.population * 0.01
 
-  /**
-   * Основний критерій:
-   * колір повинен займати площу
-   */
-  score += population * 10
+  // Але насичені також мають перевагу
+  score += saturation * 1.2
 
-
-  /**
-   * Хороша насиченість:
-   *
-   * 30-120  -> добре
-   * >150    -> часто акцентний колір
-   */
-  if (chroma >= 30 && chroma <= 120) {
-    score += 1000
-  }
-
-  if (chroma > 120) {
-    score -= 2000
-  }
-
-  if (chroma < 20) {
-    score -= 1500
-  }
-
-
-  /**
-   * Hero background краще темний
-   */
-  if (brightness >= 35 && brightness <= 120) {
-    score += 1000
-  }
-
-
-  /**
-   * Занадто темний майже чорний
-   */
+  // Не беремо майже чорний
   if (brightness < 25) {
-    score -= 5000
+    score -= 150
   }
 
-
-  /**
-   * Занадто світлий
-   */
-  if (brightness > 210) {
-    score -= 5000
+  // Не беремо майже білий
+  if (brightness > 230) {
+    score -= 120
   }
 
+  // Не беремо майже сірий
+  if (saturation < 20) {
+    score -= 80
+  }
 
   return score
 }

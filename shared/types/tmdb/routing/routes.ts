@@ -1,7 +1,7 @@
 export const ROUTES = {
   movie: 'movie',
   tv: 'tv',
-  people: 'people',
+  person: 'person',
   collections: 'collections',
 } as const
 

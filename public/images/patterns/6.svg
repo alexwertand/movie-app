@@ -1,0 +1,174 @@
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 1600 260"
+    preserveAspectRatio="none">
+
+    <defs>
+
+        <!-- затемнення по краях -->
+
+        <linearGradient id="fade-x" x1="0%" x2="100%">
+            <stop offset="0%" stop-color="white" stop-opacity="0"/>
+            <stop offset="6%" stop-color="white"/>
+            <stop offset="94%" stop-color="white"/>
+            <stop offset="100%" stop-color="white" stop-opacity="0"/>
+        </linearGradient>
+
+        <mask id="fade">
+            <rect
+                width="1600"
+                height="260"
+                fill="url(#fade-x)"/>
+        </mask>
+
+        <!-- легке зерно -->
+
+        <filter id="grain">
+
+            <feTurbulence
+                type="fractalNoise"
+                baseFrequency="0.85"
+                numOctaves="2"
+                seed="8"/>
+
+            <feColorMatrix
+                type="saturate"
+                values="0"/>
+
+            <feComponentTransfer>
+                <feFuncA
+                    type="table"
+                    tableValues="0 0 .025"/>
+            </feComponentTransfer>
+
+        </filter>
+
+    </defs>
+
+    <g mask="url(#fade)">
+
+        <!-- ========================= -->
+        <!-- концентричні кола -->
+        <!-- ========================= -->
+
+        <g
+            fill="none"
+            stroke="#707887"
+            stroke-width="1">
+
+            <!-- ліва сторона -->
+
+            <circle cx="-120" cy="250" r="120" opacity=".05"/>
+            <circle cx="-120" cy="250" r="180" opacity=".04"/>
+            <circle cx="-120" cy="250" r="260" opacity=".035"/>
+            <circle cx="-120" cy="250" r="360" opacity=".03"/>
+            <circle cx="-120" cy="250" r="500" opacity=".025"/>
+
+            <!-- права сторона -->
+
+            <circle cx="1710" cy="20" r="130" opacity=".05"/>
+            <circle cx="1710" cy="20" r="200" opacity=".04"/>
+            <circle cx="1710" cy="20" r="300" opacity=".035"/>
+            <circle cx="1710" cy="20" r="430" opacity=".03"/>
+            <circle cx="1710" cy="20" r="620" opacity=".025"/>
+
+        </g>
+
+        <!-- ========================= -->
+        <!-- хвилі -->
+        <!-- ========================= -->
+
+        <g
+            fill="none"
+            stroke="#707887"
+            stroke-linecap="round">
+
+            <path
+                d="M-80 135
+                   C170 126 360 148 620 136
+                   S1090 120 1680 146"
+                stroke-width=".8"
+                opacity=".025"/>
+
+            <path
+                d="M-80 152
+                   C180 145 390 172 650 156
+                   S1120 136 1680 164"
+                stroke-width=".8"
+                opacity=".03"/>
+
+            <path
+                d="M-80 170
+                   C210 160 430 192 700 174
+                   S1160 150 1680 183"
+                stroke-width=".9"
+                opacity=".04"/>
+
+            <path
+                d="M-80 188
+                   C240 176 470 212 740 192
+                   S1190 168 1680 201"
+                stroke-width="1"
+                opacity=".05"/>
+
+            <path
+                d="M-80 205
+                   C270 193 520 232 780 210
+                   S1220 186 1680 219"
+                stroke-width="1"
+                opacity=".06"/>
+
+            <path
+                d="M-80 220
+                   C320 208 560 246 830 226
+                   S1260 205 1680 236"
+                stroke-width="1.1"
+                opacity=".075"/>
+
+            <path
+                d="M-80 235
+                   C360 225 620 262 900 243
+                   S1310 225 1680 252"
+                stroke-width="1.2"
+                opacity=".09"/>
+
+        </g>
+
+        <!-- ========================= -->
+        <!-- зерно -->
+        <!-- ========================= -->
+
+        <rect
+            width="1600"
+            height="260"
+            filter="url(#grain)"
+            opacity=".35"/>
+
+        <!-- ========================= -->
+        <!-- точки -->
+        <!-- ========================= -->
+
+        <g fill="#d5dae3">
+
+            <circle cx="35" cy="38" r="1.6" opacity=".22"/>
+            <circle cx="150" cy="75" r="1.8" opacity=".24"/>
+            <circle cx="330" cy="40" r="1.2" opacity=".18"/>
+            <circle cx="495" cy="92" r="1.7" opacity=".22"/>
+            <circle cx="635" cy="48" r="1.4" opacity=".20"/>
+            <circle cx="760" cy="112" r="1.5" opacity=".22"/>
+            <circle cx="972" cy="68" r="1.6" opacity=".21"/>
+            <circle cx="1160" cy="92" r="1.8" opacity=".24"/>
+            <circle cx="1290" cy="56" r="1.5" opacity=".22"/>
+            <circle cx="1450" cy="70" r="1.7" opacity=".22"/>
+
+            <circle cx="126" cy="188" r="1.5" opacity=".18"/>
+            <circle cx="470" cy="210" r="1.4" opacity=".20"/>
+            <circle cx="780" cy="182" r="1.7" opacity=".22"/>
+            <circle cx="1050" cy="222" r="1.6" opacity=".20"/>
+            <circle cx="1485" cy="196" r="1.5" opacity=".18"/>
+
+        </g>
+
+    </g>
+
+</svg>

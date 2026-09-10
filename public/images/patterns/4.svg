@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1600 220"
+     preserveAspectRatio="none">
+
+  <defs>
+
+    <!-- затемнення по краях -->
+    <linearGradient id="fade-x"
+                    x1="0%"
+                    y1="0%"
+                    x2="100%"
+                    y2="0%">
+
+      <stop offset="0%" stop-color="white" stop-opacity="0"/>
+      <stop offset="8%" stop-color="white"/>
+      <stop offset="92%" stop-color="white"/>
+      <stop offset="100%" stop-color="white" stop-opacity="0"/>
+
+    </linearGradient>
+
+    <mask id="fade">
+      <rect width="1600"
+            height="220"
+            fill="url(#fade-x)"/>
+    </mask>
+
+  </defs>
+
+  <g
+    mask="url(#fade)"
+    fill="none"
+    stroke="#707887"
+    stroke-width="1.25"
+    stroke-linecap="round">
+
+    <!-- хвиля 1 -->
+    <path opacity=".08"
+      d="M-80 145
+         C120 90 250 90 420 145
+         S720 200 900 145
+         S1210 90 1400 145
+         S1650 200 1720 145"/>
+
+    <!-- хвиля 2 -->
+    <path opacity=".09"
+      d="M-80 152
+         C120 98 250 98 420 152
+         S720 206 900 152
+         S1210 98 1400 152
+         S1650 206 1720 152"/>
+
+    <!-- хвиля 3 -->
+    <path opacity=".10"
+      d="M-80 159
+         C120 106 250 106 420 159
+         S720 212 900 159
+         S1210 106 1400 159
+         S1650 212 1720 159"/>
+
+    <!-- хвиля 4 -->
+    <path opacity=".11"
+      d="M-80 166
+         C120 114 250 114 420 166
+         S720 218 900 166
+         S1210 114 1400 166
+         S1650 218 1720 166"/>
+
+    <!-- хвиля 5 -->
+    <path opacity=".12"
+      d="M-80 173
+         C120 122 250 122 420 173
+         S720 224 900 173
+         S1210 122 1400 173
+         S1650 224 1720 173"/>
+
+    <!-- хвиля 6 -->
+    <path opacity=".13"
+      d="M-80 180
+         C120 130 250 130 420 180
+         S720 230 900 180
+         S1210 130 1400 180
+         S1650 230 1720 180"/>
+
+    <!-- хвиля 7 -->
+    <path opacity=".14"
+      d="M-80 187
+         C120 138 250 138 420 187
+         S720 236 900 187
+         S1210 138 1400 187
+         S1650 236 1720 187"/>
+
+    <!-- хвиля 8 -->
+    <path opacity=".15"
+      d="M-80 194
+         C120 146 250 146 420 194
+         S720 242 900 194
+         S1210 146 1400 194
+         S1650 242 1720 194"/>
+
+  </g>
+
+</svg>

@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@source inline("text-white text-black");
+
 @theme {
   /* Slate */
 
@@ -57,6 +59,41 @@ body.modal-open {
 }
 
 a,
-button {
+button,
+.swiper-scrollbar {
   @apply cursor-pointer;
+}
+
+.app-swiper-list {
+  @apply pb-3;
+}
+
+.swiper-scrollbar {
+  .app-swiper-list > &,
+  &.swiper-scrollbar-horizontal {
+    @apply h-2 bg-app-slate-950;
+  }
+  .app-swiper-list & .swiper-scrollbar-drag {
+    @apply bg-app-slate-700;
+  }
+}
+
+.app-section::before {
+  content: "";
+
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  z-index: 1;
+
+  /* background-image: url("/images/patterns/film_grain.svg"); */
+  background-image: url("/images/patterns/test3.svg");
+  background-repeat: no-repeat;
+  background-size: 115% auto;
+  background-position: center bottom;
+
+  opacity: 0.5;
+
+  pointer-events: none;
 }

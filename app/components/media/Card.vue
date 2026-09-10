@@ -1,24 +1,22 @@
 <template>
   <NuxtLinkLocale
     :to="mediaUrl"
-    class="block w-50 bg-app-slate-800 border border-app-slate-600 rounded-lg overflow-hidden">
-    <div class="rounded-bl-lg rounded-br-lg overflow-hidden">
+    class="block border-app-slate-600 rounded-lg overflow-hidden">
+    <span class="block h-74.25 mb-4 rounded-lg overflow-hidden">
       <NuxtImg
-        class="w-full h-auto"
-        :src="getTmdbImage(media.posterPath, 'original')"
+        class="h-full w-full object-cover"
+        :src="getTmdbImage(media.posterPath, 'w500')"
         :alt="media.title"
       />
-    </div>
+    </span>
 
-    <div class="pl-2 pt-4 pr-2 pb-4">
-      <h3 class="text-app-slate-300">
-        {{ media.title }}
-      </h3>
+    <h3 class="pl-2 pr-2 pb-2 text-app-slate-300 overflow-hidden">
+      {{ media.title }}
+    </h3>
 
-      <div>
-        {{ media.releaseDate }}
-      </div>
-    </div>
+     <span class="block pl-2 pr-2 pb-2">
+      {{ media.releaseDate }}
+    </span>
   </NuxtLinkLocale>
 </template>
 

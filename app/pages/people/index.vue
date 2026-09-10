@@ -1,5 +1,5 @@
 <template>
-  <div></div>
+  <div>all actors</div>
 </template>
 
 <script setup lang="ts">

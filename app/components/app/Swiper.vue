@@ -13,7 +13,7 @@ import type { SwiperPreset } from '#shared/types/swiper/presets'
 import { Swiper } from 'swiper/vue'
 import type { Swiper as SwiperInstance } from 'swiper'
 
-import 'swiper/css'
+/* import 'swiper/css' */
 
 const props = defineProps<{
   preset: SwiperPreset
